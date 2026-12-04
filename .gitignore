@@ -1,0 +1,21 @@
+# Operating System
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Logs
+*.log
+
+# Environment-specific (never commit secrets)
+.env
+config/secrets.php
+
+# Uploaded user files (if added later)
+uploads/
+
+# Composer (if added later)
+/vendor/

@@ -1,0 +1,120 @@
+/* ==========================================================================
+   EcoSmart – Master Stylesheet
+   File: assets/css/style.css
+   ========================================================================== */
+
+/* ---------- CSS Variables ---------- */
+:root {
+    --eco-dark-green:   #1b5e20;
+    --eco-primary:      #2e7d32;
+    --eco-mid-green:    #43a047;
+    --eco-light-green:  #a5d6a7;
+    --eco-pale-green:   #e8f5e9;
+    --eco-accent:       #66bb6a;
+    --eco-text:         #2c3e2f;
+    --eco-text-muted:   #5a6b5d;
+    --eco-white:        #ffffff;
+    --eco-off-white:    #f9fdf9;
+    --eco-shadow-sm:    0 2px 8px rgba(27, 94, 32, 0.08);
+    --eco-shadow-md:    0 6px 20px rgba(27, 94, 32, 0.12);
+    --eco-shadow-lg:    0 12px 32px rgba(27, 94, 32, 0.16);
+    --eco-radius:       16px;
+    --eco-transition:   all 0.3s ease;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    color: var(--eco-text);
+    background-color: var(--eco-off-white);
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--eco-dark-green); font-weight: 700; line-height: 1.25; }
+a { text-decoration: none; }
+
+/* ---------- NAVBAR ---------- */
+.eco-navbar { background-color: var(--eco-white); box-shadow: var(--eco-shadow-sm); padding: 0.9rem 0; transition: var(--eco-transition); }
+.eco-logo { width: 42px; height: 42px; object-fit: contain; }
+.eco-brand-text { font-weight: 800; font-size: 1.4rem; color: var(--eco-dark-green); letter-spacing: -0.5px; }
+.eco-brand-accent { color: var(--eco-mid-green); }
+.eco-navbar .nav-link { color: var(--eco-text); font-weight: 500; padding: 0.5rem 0.9rem !important; border-radius: 8px; transition: var(--eco-transition); }
+.eco-navbar .nav-link:hover, .eco-navbar .nav-link.active { color: var(--eco-primary); background-color: var(--eco-pale-green); }
+
+/* ---------- BUTTONS ---------- */
+.eco-btn-primary { background-color: var(--eco-primary); color: var(--eco-white) !important; border: none; padding: 0.7rem 1.5rem; border-radius: 50px; font-weight: 600; transition: var(--eco-transition); box-shadow: var(--eco-shadow-sm); display: inline-block; }
+.eco-btn-primary:hover { background-color: var(--eco-dark-green); transform: translateY(-2px); box-shadow: var(--eco-shadow-md); }
+.eco-btn-outline { background-color: transparent; color: var(--eco-primary) !important; border: 2px solid var(--eco-primary); padding: 0.65rem 1.5rem; border-radius: 50px; font-weight: 600; transition: var(--eco-transition); display: inline-block; }
+.eco-btn-outline:hover { background-color: var(--eco-primary); color: var(--eco-white) !important; transform: translateY(-2px); }
+.eco-btn-light { background: var(--eco-white); color: var(--eco-dark-green) !important; border: none; padding: 0.8rem 1.8rem; border-radius: 50px; font-weight: 700; transition: var(--eco-transition); display: inline-block; }
+.eco-btn-light:hover { background: var(--eco-pale-green); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+
+/* ---------- HERO SECTION ---------- */
+.eco-hero { background: linear-gradient(135deg, var(--eco-pale-green) 0%, var(--eco-white) 100%); padding: 5rem 0 4rem; position: relative; overflow: hidden; }
+.eco-hero::before { content: ""; position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(102, 187, 106, 0.15), transparent 70%); border-radius: 50%; pointer-events: none; }
+.eco-hero-title { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 800; color: var(--eco-dark-green); margin-bottom: 1.2rem; letter-spacing: -1px; line-height: 1.15; }
+.eco-hero-title .accent { color: var(--eco-mid-green); }
+.eco-hero-subtitle { font-size: 1.1rem; color: var(--eco-text-muted); margin-bottom: 2rem; max-width: 560px; }
+.eco-hero-illustration { width: 100%; max-width: 480px; display: block; margin: 0 auto; }
+.eco-hero-badge { display: inline-block; background: rgba(102, 187, 106, 0.15); color: var(--eco-primary); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.2rem; letter-spacing: 0.5px; text-transform: uppercase; }
+
+/* ---------- SECTION HEADINGS ---------- */
+.eco-section { padding: 4rem 0; }
+.eco-section-pale { background-color: var(--eco-pale-green); }
+.eco-section-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; text-align: center; margin-bottom: 0.8rem; color: var(--eco-dark-green); }
+.eco-section-subtitle { text-align: center; color: var(--eco-text-muted); max-width: 640px; margin: 0 auto 3rem; font-size: 1.02rem; }
+
+/* ---------- CARD GRID ---------- */
+.eco-card { background: var(--eco-white); border-radius: var(--eco-radius); padding: 2rem 1.6rem; height: 100%; box-shadow: var(--eco-shadow-sm); border: 1px solid rgba(46, 125, 50, 0.08); transition: var(--eco-transition); position: relative; overflow: hidden; }
+.eco-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--eco-accent), var(--eco-mid-green)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+.eco-card:hover { transform: translateY(-6px); box-shadow: var(--eco-shadow-lg); }
+.eco-card:hover::before { transform: scaleX(1); }
+.eco-card-icon { width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1.2rem; }
+.eco-card-icon.wet { background: #e3f2fd; }
+.eco-card-icon.dry { background: #fff3e0; }
+.eco-card-icon.hazardous { background: #fce4ec; }
+.eco-card-icon.ewaste { background: #ede7f6; }
+.eco-card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--eco-dark-green); }
+.eco-card-text { font-size: 0.95rem; color: var(--eco-text-muted); margin-bottom: 1rem; }
+.eco-card-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 50px; background: var(--eco-pale-green); color: var(--eco-primary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ---------- STAT CARDS ---------- */
+.eco-stat-card { background: var(--eco-white); border-radius: var(--eco-radius); padding: 1.8rem 1.2rem; text-align: center; box-shadow: var(--eco-shadow-sm); border-top: 4px solid var(--eco-accent); height: 100%; transition: var(--eco-transition); }
+.eco-stat-card:hover { transform: translateY(-4px); box-shadow: var(--eco-shadow-md); }
+.eco-stat-number { font-size: 2.4rem; font-weight: 800; color: var(--eco-primary); line-height: 1; margin-bottom: 0.4rem; }
+.eco-stat-label { font-size: 0.9rem; color: var(--eco-text-muted); font-weight: 500; }
+
+/* ---------- CTA SECTION ---------- */
+.eco-cta { background: linear-gradient(135deg, var(--eco-dark-green), var(--eco-primary)); color: var(--eco-white); padding: 4rem 0; text-align: center; }
+.eco-cta h2 { color: var(--eco-white); font-weight: 800; margin-bottom: 1rem; }
+.eco-cta p { font-size: 1.05rem; opacity: 0.92; max-width: 620px; margin: 0 auto 2rem; }
+
+/* ---------- FOOTER ---------- */
+.eco-footer { background-color: #0f3812; color: #c8e6c9; padding: 3.5rem 0 1.8rem; }
+.eco-footer-title { color: var(--eco-white); font-weight: 800; font-size: 1.4rem; margin-bottom: 1rem; }
+.eco-footer-heading { color: var(--eco-light-green); font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+.eco-footer-text { color: #a5d6a7; font-size: 0.92rem; line-height: 1.7; }
+.eco-footer-links a { color: #c8e6c9; font-size: 0.92rem; display: inline-block; padding: 0.25rem 0; transition: var(--eco-transition); }
+.eco-footer-links a:hover { color: var(--eco-white); padding-left: 4px; }
+.eco-footer-badges .eco-badge { background: rgba(165, 214, 167, 0.15); color: var(--eco-light-green); font-weight: 500; padding: 0.4rem 0.8rem; margin-right: 0.4rem; border-radius: 50px; font-size: 0.8rem; }
+.eco-footer-divider { border-color: rgba(165, 214, 167, 0.2); margin: 2rem 0 1.5rem; }
+.eco-footer-copy { font-size: 0.85rem; color: #81c784; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 991.98px) {
+    .eco-hero { padding: 3rem 0 2rem; text-align: center; }
+    .eco-hero-subtitle { margin-left: auto; margin-right: auto; }
+    .eco-hero-illustration { margin-top: 2rem; }
+    .eco-navbar .nav-link { padding: 0.6rem 0.5rem !important; }
+    .eco-navbar .btn { margin-top: 0.5rem; width: 100%; }
+}
+@media (max-width: 575.98px) {
+    .eco-section { padding: 2.5rem 0; }
+    .eco-stat-number { font-size: 1.8rem; }
+    .eco-footer { padding: 2.5rem 0 1.2rem; }
+}
